@@ -1,0 +1,299 @@
+import { useState } from 'react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Disc3, Film, Play } from 'lucide-react';
+import {
+  ASSET_IMAGES,
+  COMPILATION_ALBUMS,
+  DEAD_AS_DISKO_BEATSTATS_URL,
+  STUDIO25_SHOP_URL,
+  VERIFIED_VIDEOS,
+} from '../data/artistData';
+
+export function SoundAndLiveSection() {
+  const [showAllCompilations, setShowAllCompilations] = useState(false);
+  const [playingVideoIds, setPlayingVideoIds] = useState<Record<string, boolean>>({});
+
+  const visibleCompilations = showAllCompilations
+    ? COMPILATION_ALBUMS
+    : COMPILATION_ALBUMS.slice(0, 4);
+
+  const activateVideo = (id: string) => {
+    setPlayingVideoIds((prev) => ({ ...prev, [id]: true }));
+  };
+
+  return (
+    <div className="bg-[#263544] text-white">
+      {/* ============ PART 1 · SOUND & DISCOGRAPHY — FEATURED ON COMPILATIONS (#263544) ============ */}
+      <section
+        id="sound"
+        aria-labelledby="sound-heading"
+        className="py-8 lg:py-10 bg-[#263544] border-b border-[#455A6E]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1">
+                01. Sound &amp; Discography
+              </p>
+              <h2
+                id="sound-heading"
+                className="font-[var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight text-white"
+              >
+                Featured On Compilations
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <a
+                href="https://www.beatport.com/artist/just-dennis/429019"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
+              >
+                <span>Beatport Catalogue</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+              <a
+                href={DEAD_AS_DISKO_BEATSTATS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
+              >
+                <span>Dead As Disko · BeatStats Charts</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+              <a
+                href="https://open.spotify.com/artist/4SWUFU2CVAxuLQ2vLAXUst"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
+              >
+                <span>Spotify</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+              <a
+                href={STUDIO25_SHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
+              >
+                <span>Studio 25 Shop</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Compact Scannable Compilation Albums Grid (#314354) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {visibleCompilations.map((album) => (
+              <article
+                key={album.id}
+                className="rounded-xl border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37]/80 px-4 py-3 flex items-center justify-between gap-3 transition-colors shadow-sm"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#455A6E] bg-[#1C2834] text-[#D4AF37] shrink-0">
+                    <Disc3 className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="font-[var(--font-display)] text-sm font-bold text-white leading-snug truncate">
+                      {album.title}
+                    </h3>
+                    {album.label && (
+                      <p className="text-[11px] text-[#D1DCE5] mt-0.5">{album.label}</p>
+                    )}
+                  </div>
+                </div>
+
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#D4AF37]/50 bg-[#1C2834] text-xs font-bold text-[#D4AF37] tabular-nums shrink-0">
+                  {album.year}
+                </span>
+              </article>
+            ))}
+          </div>
+
+          {COMPILATION_ALBUMS.length > 4 && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => setShowAllCompilations((prev) => !prev)}
+                aria-expanded={showAllCompilations}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors cursor-pointer"
+              >
+                <span>
+                  {showAllCompilations
+                    ? 'Show Fewer Compilations'
+                    : `View All ${COMPILATION_ALBUMS.length} Compilations`}
+                </span>
+                {showAllCompilations ? (
+                  <ChevronUp className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ============ PART 1 · LIVE ENERGY & YOUTUBE REMIX VIDEO GRID (#1C2834) ============ */}
+      <section
+        id="live-energy"
+        aria-labelledby="live-energy-heading"
+        className="py-10 lg:py-14 border-b border-[#455A6E] bg-[#1C2834]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1.5">
+                02. Live Energy &amp; YouTube Remixes
+              </p>
+              <h2
+                id="live-energy-heading"
+                className="font-[var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight text-white"
+              >
+                Featured Remixes &amp; Live Showcase
+              </h2>
+              <p className="text-sm text-[#D1DCE5] mt-2 leading-relaxed">
+                Stream the latest official YouTube remixes and productions directly below, or
+                subscribe for new club uploads and edits.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start lg:self-auto">
+              <a
+                href="https://www.youtube.com/@OfficialJustDennis?sub_confirmation=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#B89327] text-xs font-bold text-[#0F171F] transition-colors whitespace-nowrap"
+              >
+                <Film className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Subscribe @OfficialJustDennis</span>
+              </a>
+              <a
+                href="https://www.youtube.com/@OfficialJustDennis"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              >
+                <span>All YouTube Uploads</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Clean Responsive Playable YouTube Video Grid (Latest Remixes + Featured Originals) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {VERIFIED_VIDEOS.map((video) => {
+              const isLoaded = Boolean(playingVideoIds[video.id]);
+              return (
+                <article
+                  key={video.id}
+                  className="rounded-xl border border-[#455A6E] bg-[#314354] overflow-hidden flex flex-col justify-between shadow-md"
+                >
+                  <div className="relative aspect-video w-full bg-[#263544]">
+                    {isLoaded ? (
+                      <iframe
+                        title={video.title}
+                        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => activateVideo(video.id)}
+                        aria-label={`Play ${video.title}`}
+                        className="group relative w-full h-full cursor-pointer text-left"
+                      >
+                        <img
+                          src={`https://i.ytimg.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                          alt={`${video.title} — ${video.credits}`}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          className="w-full h-full object-cover opacity-85 transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#1C2834]/85 via-[#1C2834]/25 to-transparent flex items-center justify-center">
+                          <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#D4AF37] group-hover:bg-[#B89327] text-[#0F171F] shadow-xl transition-transform duration-200 group-hover:scale-105">
+                            <Play className="w-5 h-5 fill-current ml-0.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="p-4 flex-1 flex flex-col justify-between gap-2.5 border-t border-[#455A6E]">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-[11px] font-semibold text-[#D4AF37]">
+                          {video.genre}
+                        </span>
+                        <a
+                          href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Watch ${video.title} on YouTube`}
+                          className="text-[11px] font-medium text-[#D1DCE5] hover:text-[#D4AF37] inline-flex items-center gap-0.5 shrink-0"
+                        >
+                          <span>YouTube</span>
+                          <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      </div>
+                      <h3 className="font-[var(--font-display)] text-sm sm:text-base font-bold text-white leading-snug">
+                        {video.title}
+                      </h3>
+                      <p className="text-xs text-[#D1DCE5] mt-1">{video.credits}</p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Compact Stage POV & La Troya Ibiza Live Strip */}
+          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure className="rounded-xl border border-[#455A6E] bg-[#314354] overflow-hidden shadow-md flex flex-col sm:flex-row">
+              <div className="aspect-[16/10] sm:aspect-auto sm:w-48 bg-[#263544] shrink-0 overflow-hidden">
+                <img
+                  src={ASSET_IMAGES.boothCrowdPOV}
+                  alt="JUST DENNIS performing at Viva Ibiza Festival behind Pioneer decks overlooking a packed dancefloor"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+              <figcaption className="p-4 flex flex-col justify-center">
+                <p className="text-xs font-semibold text-[#D4AF37]">
+                  Viva Ibiza Festival · Booth POV
+                </p>
+                <p className="text-xs sm:text-sm text-[#D1DCE5] mt-1">
+                  Live booth perspective from Viva Ibiza Festival overlooking a packed mainstage crowd.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="rounded-xl border border-[#455A6E] bg-[#314354] overflow-hidden shadow-md flex flex-col sm:flex-row">
+              <div className="aspect-[16/10] sm:aspect-auto sm:w-48 bg-[#263544] shrink-0 overflow-hidden">
+                <img
+                  src={ASSET_IMAGES.laTroyaIbiza}
+                  alt="JUST DENNIS with the La Troya Ibiza Amsterdam edition crew backstage"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
+              <figcaption className="p-4 flex flex-col justify-center">
+                <p className="text-xs font-semibold text-[#D4AF37]">
+                  La Troya Ibiza · Amsterdam Edition
+                </p>
+                <p className="text-xs sm:text-sm text-[#D1DCE5] mt-1">
+                  Backstage with the iconic La Troya Ibiza cast bridging Ibiza club culture &amp; Amsterdam.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

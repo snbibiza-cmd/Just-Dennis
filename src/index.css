@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Nandia";
+  src: local("Nandia"), local("Nandia Regular"), local("Nandia-Regular");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Nandia", "Playfair Display", Georgia, serif;
+  --font-sans: "Nandia", "Playfair Display", Georgia, serif;
+  --font-serif: "Nandia", "Playfair Display", Georgia, serif;
+  --font-mono: "Nandia", "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html, body, button, input, select, textarea {
+    font-family: var(--font-sans);
+  }
+
+  html {
+    background-color: #263544;
+    color: #FFFFFF;
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
