@@ -139,6 +139,8 @@ export const ASSET_IMAGES = {
 };
 
 export const STUDIO25_SHOP_URL = 'https://payhip.com/Studio25';
+export const DEAD_AS_DISKO_BEATPORT_URL =
+  'https://www.beatport.com/artist/dead-as-disko/963556';
 export const DEAD_AS_DISKO_BEATSTATS_URL =
   'https://www.beatstats.com/artist/dead-as-disko/963556#year-in-review';
 
@@ -152,6 +154,11 @@ export const OFFICIAL_PROFILES: SocialProfile[] = [
     name: 'Beatport',
     note: 'Full catalogue · since 2014',
     url: 'https://www.beatport.com/artist/just-dennis/429019',
+  },
+  {
+    name: 'Dead As Disko · Beatport',
+    note: 'Dead As Disko artist catalogue on Beatport',
+    url: 'https://www.beatport.com/artist/dead-as-disko/963556',
   },
   {
     name: 'BeatStats',
@@ -211,7 +218,7 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
     spotifyId: '0I61tgez6LyKHjnGWKHVbF',
     spotifyType: 'track',
     previewUrl: 'https://p.scdn.co/mp3-preview/de89f31e9b97018cdb4b3b660b495273643d4aa1',
-    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
     spotifyUrl: 'https://open.spotify.com/track/0I61tgez6LyKHjnGWKHVbF',
   },
   {
@@ -229,14 +236,14 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
     spotifyId: '05uCbfNoInX0i8DlYQnObQ',
     spotifyType: 'album',
     previewUrl: 'https://p.scdn.co/mp3-preview/0839738435b8644c701c33d7980ac552babec854',
-    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
     spotifyUrl: 'https://open.spotify.com/album/05uCbfNoInX0i8DlYQnObQ',
   },
   {
     id: 'earned-it',
     title: 'Earned It',
     artists: 'Dead As Disko, Miss Arias',
-    label: 'Dance / Pop',
+    label: 'G*High',
     genre: 'Dance / Pop',
     releaseYear: '2025',
     soundTags: ['Dance / Pop'],
@@ -246,14 +253,14 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
     spotifyId: '5kd8Som76ExUxZmySTAt5t',
     spotifyType: 'album',
     previewUrl: 'https://p.scdn.co/mp3-preview/8e667ce139a8043fe193ec55abdf303cbe16e594',
-    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
     spotifyUrl: 'https://open.spotify.com/album/5kd8Som76ExUxZmySTAt5t',
   },
   {
     id: 'destiny',
     title: 'Destiny',
     artists: 'Dead As Disko, Miss Arias',
-    label: 'Afro House',
+    label: 'Mukoko Groove',
     genre: 'Afro House',
     releaseYear: '2025',
     soundTags: ['House', 'Melodic'],
@@ -263,14 +270,14 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
     spotifyId: '4lnxgzOfS26F6k8UGlxHa0',
     spotifyType: 'album',
     previewUrl: 'https://p.scdn.co/mp3-preview/a0b995405b1e268e6aeb80588b878e8aa3f23548',
-    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
     spotifyUrl: 'https://open.spotify.com/album/4lnxgzOfS26F6k8UGlxHa0',
   },
   {
     id: 'baiana',
     title: 'Baiana',
     artists: 'Dead As Disko, 42nd Crew, Miss Arias',
-    label: 'Afro House',
+    label: 'Mukoko Groove',
     genre: 'Afro House',
     releaseYear: '2024',
     soundTags: ['House', 'Tech House'],
@@ -280,8 +287,109 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
     spotifyId: '7xhegbQtp14L7tOdY8tL0L',
     spotifyType: 'album',
     previewUrl: 'https://p.scdn.co/mp3-preview/ca6ac6da311a880fa31165d41d0a0850419803ab',
-    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
     spotifyUrl: 'https://open.spotify.com/album/7xhegbQtp14L7tOdY8tL0L',
+  },
+];
+
+export interface BeatportTopTrack {
+  rank: number;
+  title: string;
+  artists: string;
+  label: string;
+  genre: string;
+  beatportUrl: string;
+  spotifyUrl?: string;
+  chartNote?: string;
+}
+
+export const DEAD_AS_DISKO_BEATPORT_TOP10: BeatportTopTrack[] = [
+  {
+    rank: 1,
+    title: 'Show Me Love (2021 Disco Rework)',
+    artists: 'Dead As Disko, Robin S',
+    label: 'G*High',
+    genre: 'Funky House',
+    chartNote: '#62 Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    spotifyUrl: 'https://open.spotify.com/track/0I61tgez6LyKHjnGWKHVbF',
+  },
+  {
+    rank: 2,
+    title: 'Just Wont Do',
+    artists: 'Dead As Disko',
+    label: 'G*High',
+    genre: 'Funky House',
+    chartNote: '#162 Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    spotifyUrl: 'https://open.spotify.com/album/05uCbfNoInX0i8DlYQnObQ',
+  },
+  {
+    rank: 3,
+    title: 'Earned It',
+    artists: 'Dead As Disko, Miss Arias',
+    label: 'G*High',
+    genre: 'Dance / Pop',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    spotifyUrl: 'https://open.spotify.com/album/5kd8Som76ExUxZmySTAt5t',
+  },
+  {
+    rank: 4,
+    title: 'Destiny',
+    artists: 'Dead As Disko, Miss Arias',
+    label: 'Mukoko Groove',
+    genre: 'Afro House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    spotifyUrl: 'https://open.spotify.com/album/4lnxgzOfS26F6k8UGlxHa0',
+  },
+  {
+    rank: 5,
+    title: 'Baiana',
+    artists: 'Dead As Disko, 42nd Crew, Miss Arias',
+    label: 'Mukoko Groove',
+    genre: 'Afro House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    spotifyUrl: 'https://open.spotify.com/album/7xhegbQtp14L7tOdY8tL0L',
+  },
+  {
+    rank: 6,
+    title: 'Fafi',
+    artists: 'Dead As Disko, Miss Arias',
+    label: 'Mukoko Groove',
+    genre: 'Afro House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    rank: 7,
+    title: 'Good Feeling (Original Mix)',
+    artists: 'Nari, Steve Tosi, Dead As Disko',
+    label: 'Acetone',
+    genre: 'Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    rank: 8,
+    title: 'Like That (Original Mix)',
+    artists: 'Tom Silver, Dead As Disko',
+    label: 'G*High',
+    genre: 'Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    rank: 9,
+    title: 'Wanna See You Work (Original Mix)',
+    artists: 'Nari, Steve Tosi, Dead As Disko, Tom Silver',
+    label: 'Acetone',
+    genre: 'Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    rank: 10,
+    title: 'About You Now (Original Mix)',
+    artists: 'Nari, Tom Silver, Steve Tosi, Dead As Disko',
+    label: 'Acetone',
+    genre: 'Funky House',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
   },
 ];
 

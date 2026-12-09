@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  DEAD_AS_DISKO_BEATPORT_URL,
   DEAD_AS_DISKO_BEATSTATS_URL,
   FULL_PRESS_BIO_180,
   NOTABLE_VENUES,
@@ -103,15 +104,26 @@ export function PromoterToolkitSection() {
               </p>
             </div>
 
-            <a
-              href={DEAD_AS_DISKO_BEATSTATS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap self-start lg:self-auto"
-            >
-              <span>Dead As Disko · BeatStats Charts</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+              <a
+                href={DEAD_AS_DISKO_BEATPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              >
+                <span>Dead As Disko · Beatport</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+              <a
+                href={DEAD_AS_DISKO_BEATSTATS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              >
+                <span>Dead As Disko · BeatStats Charts</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* 5. Copy-Ready Press Bios Card (Elevated Steel-Grey #314354) */}

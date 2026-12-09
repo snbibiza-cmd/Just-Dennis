@@ -3,6 +3,8 @@ import { ArrowUpRight, ChevronDown, ChevronUp, Disc3, Film, Play } from 'lucide-
 import {
   ASSET_IMAGES,
   COMPILATION_ALBUMS,
+  DEAD_AS_DISKO_BEATPORT_TOP10,
+  DEAD_AS_DISKO_BEATPORT_URL,
   DEAD_AS_DISKO_BEATSTATS_URL,
   STUDIO25_SHOP_URL,
   VERIFIED_VIDEOS,
@@ -51,6 +53,15 @@ export function SoundAndLiveSection() {
                 className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
               >
                 <span>Beatport Catalogue</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
+              <a
+                href={DEAD_AS_DISKO_BEATPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-white transition-colors whitespace-nowrap"
+              >
+                <span>Dead As Disko · Beatport</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
               </a>
               <a
@@ -132,6 +143,70 @@ export function SoundAndLiveSection() {
               </button>
             </div>
           )}
+
+          {/* Compact Dead As Disko · Beatport Top 10 */}
+          <div className="mt-8 pt-7 border-t border-[#455A6E]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1">
+                  Dead As Disko · Beatport Artist Catalogue
+                </p>
+                <h3 className="font-[var(--font-display)] text-xl sm:text-2xl font-bold tracking-tight text-white">
+                  Dead As Disko · Beatport Top 10
+                </h3>
+              </div>
+
+              <a
+                href={DEAD_AS_DISKO_BEATPORT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg bg-[#D4AF37] hover:bg-[#B89327] text-xs font-bold text-[#0F171F] transition-colors whitespace-nowrap self-start sm:self-auto"
+              >
+                <span>Open Full Beatport Chart</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {DEAD_AS_DISKO_BEATPORT_TOP10.map((track) => (
+                <li
+                  key={track.rank}
+                  className="rounded-xl border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37]/80 px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors shadow-sm"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[#D4AF37]/40 bg-[#1C2834] text-xs font-bold text-[#D4AF37] tabular-nums shrink-0">
+                      {String(track.rank).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-[var(--font-display)] text-sm font-bold text-white leading-snug truncate">
+                        {track.title}
+                      </p>
+                      <p className="text-[11px] text-[#D1DCE5] mt-0.5 truncate">
+                        {track.artists} · {track.label} · {track.genre}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    {track.chartNote && (
+                      <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md border border-[#455A6E] bg-[#1C2834] text-[11px] font-semibold text-[#D4AF37] tabular-nums whitespace-nowrap">
+                        {track.chartNote}
+                      </span>
+                    )}
+                    <a
+                      href={track.beatportUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Listen to ${track.title} on Beatport`}
+                      className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-[#455A6E] bg-[#1C2834] hover:border-[#D4AF37] text-[#D1DCE5] hover:text-[#D4AF37] transition-colors"
+                    >
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
