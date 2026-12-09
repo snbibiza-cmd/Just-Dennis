@@ -11,7 +11,11 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { PromoterToolkitSection } from './components/PromoterToolkitSection';
 import { SoundAndLiveSection } from './components/SoundAndLiveSection';
-import { DEAD_AS_DISKO_RELEASES, JUST_DENNIS_PRODUCTIONS } from './data/artistData';
+import {
+  COMPILATION_ALBUMS,
+  DEAD_AS_DISKO_BEATPORT_TOP10,
+  JUST_DENNIS_PRODUCTIONS,
+} from './data/artistData';
 
 export default function App() {
   const [currentTrack, setCurrentTrack] = useState<AudioTrackPayload | null>(null);
@@ -26,14 +30,24 @@ export default function App() {
         artworkUrl: p.artworkUrl,
         previewUrl: p.previewUrl!,
         spotifyUrl: p.spotifyUrl,
+        songLabel: 'Open on Spotify',
       })),
-      ...DEAD_AS_DISKO_RELEASES.filter((d) => d.previewUrl).map((d) => ({
-        id: d.id,
-        title: d.title,
-        subtitle: d.artists,
-        artworkUrl: d.artworkUrl,
-        previewUrl: d.previewUrl!,
-        spotifyUrl: d.spotifyUrl,
+      ...DEAD_AS_DISKO_BEATPORT_TOP10.map((t) => ({
+        id: t.id,
+        title: t.title,
+        subtitle: `${t.artists} · ${t.label}`,
+        artworkUrl: t.artworkUrl,
+        previewUrl: t.previewUrl,
+        spotifyUrl: t.songUrl,
+        songLabel: t.songUrl.includes('spotify.com') ? 'Open on Spotify' : 'Open Song',
+      })),
+      ...COMPILATION_ALBUMS.filter((c) => c.previewUrl).map((c) => ({
+        id: c.id,
+        title: c.featuredTrack || c.title,
+        subtitle: c.title,
+        previewUrl: c.previewUrl!,
+        spotifyUrl: c.albumUrl,
+        songLabel: 'Open Compilation',
       })),
     ];
   }, []);
@@ -48,6 +62,15 @@ export default function App() {
       setCurrentTrack(previewPlaylist[0]);
       setIsPlaying(true);
     } else if (currentTrack) {
+      setIsPlaying(true);
+    }
+  };
+
+  const handlePlayTrack = (track: AudioTrackPayload) => {
+    if (currentTrack?.id === track.id) {
+      setIsPlaying((prev) => !prev);
+    } else {
+      setCurrentTrack(track);
       setIsPlaying(true);
     }
   };
@@ -74,7 +97,11 @@ export default function App() {
           onJumpToPressKit={() => scrollToSection('press-kit')}
         />
 
-        <SoundAndLiveSection />
+        <SoundAndLiveSection
+          currentTrackId={currentTrack?.id ?? null}
+          isPlaying={isPlaying}
+          onPlayTrack={handlePlayTrack}
+        />
 
         {/* PART 2: THE PROMOTER TOOLKIT (Press Kit & Booking) */}
         <PromoterToolkitSection />

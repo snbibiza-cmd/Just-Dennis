@@ -293,103 +293,141 @@ export const DEAD_AS_DISKO_RELEASES: ReleaseItem[] = [
 ];
 
 export interface BeatportTopTrack {
+  id: string;
   rank: number;
   title: string;
   artists: string;
   label: string;
   genre: string;
+  artworkUrl?: string;
+  previewUrl: string;
+  songUrl: string;
   beatportUrl: string;
-  spotifyUrl?: string;
   chartNote?: string;
 }
 
 export const DEAD_AS_DISKO_BEATPORT_TOP10: BeatportTopTrack[] = [
   {
+    id: 'dad-top-1',
     rank: 1,
     title: 'Show Me Love (2021 Disco Rework)',
     artists: 'Dead As Disko, Robin S',
     label: 'G*High',
     genre: 'Funky House',
     chartNote: '#62 Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
-    spotifyUrl: 'https://open.spotify.com/track/0I61tgez6LyKHjnGWKHVbF',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b2732f2dc0698b71023b9572d2ef',
+    previewUrl: 'https://p.scdn.co/mp3-preview/de89f31e9b97018cdb4b3b660b495273643d4aa1',
+    songUrl: 'https://open.spotify.com/track/0I61tgez6LyKHjnGWKHVbF',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Show+Me+Love',
   },
   {
+    id: 'dad-top-2',
     rank: 2,
     title: 'Just Wont Do',
     artists: 'Dead As Disko',
     label: 'G*High',
     genre: 'Funky House',
     chartNote: '#162 Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
-    spotifyUrl: 'https://open.spotify.com/album/05uCbfNoInX0i8DlYQnObQ',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b27325afbdfbc7dad6b96326fc6e',
+    previewUrl: 'https://p.scdn.co/mp3-preview/0839738435b8644c701c33d7980ac552babec854',
+    songUrl: 'https://open.spotify.com/album/05uCbfNoInX0i8DlYQnObQ',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Just+Wont+Do',
   },
   {
+    id: 'dad-top-3',
     rank: 3,
     title: 'Earned It',
     artists: 'Dead As Disko, Miss Arias',
     label: 'G*High',
     genre: 'Dance / Pop',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
-    spotifyUrl: 'https://open.spotify.com/album/5kd8Som76ExUxZmySTAt5t',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273f7f95c6f878c7fe0195de5d3',
+    previewUrl: 'https://p.scdn.co/mp3-preview/8e667ce139a8043fe193ec55abdf303cbe16e594',
+    songUrl: 'https://open.spotify.com/album/5kd8Som76ExUxZmySTAt5t',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Earned+It',
   },
   {
+    id: 'dad-top-4',
     rank: 4,
     title: 'Destiny',
     artists: 'Dead As Disko, Miss Arias',
     label: 'Mukoko Groove',
     genre: 'Afro House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
-    spotifyUrl: 'https://open.spotify.com/album/4lnxgzOfS26F6k8UGlxHa0',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273d0c2e91f9c703c8ed01b6627',
+    previewUrl: 'https://p.scdn.co/mp3-preview/a0b995405b1e268e6aeb80588b878e8aa3f23548',
+    songUrl: 'https://open.spotify.com/album/4lnxgzOfS26F6k8UGlxHa0',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Destiny',
   },
   {
+    id: 'dad-top-5',
     rank: 5,
     title: 'Baiana',
     artists: 'Dead As Disko, 42nd Crew, Miss Arias',
     label: 'Mukoko Groove',
     genre: 'Afro House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
-    spotifyUrl: 'https://open.spotify.com/album/7xhegbQtp14L7tOdY8tL0L',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273026638505428f351a2bb851c',
+    previewUrl: 'https://p.scdn.co/mp3-preview/ca6ac6da311a880fa31165d41d0a0850419803ab',
+    songUrl: 'https://open.spotify.com/album/7xhegbQtp14L7tOdY8tL0L',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Baiana',
   },
   {
+    id: 'dad-top-6',
     rank: 6,
     title: 'Fafi',
     artists: 'Dead As Disko, Miss Arias',
     label: 'Mukoko Groove',
     genre: 'Afro House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/f1/ea/baf1ea07-aa0f-7561-513f-62d7c9cced37/mzaf_12748584849655965885.plus.aac.p.m4a',
+    songUrl: 'https://music.apple.com/us/album/fafi/1773725754?i=1773725760',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Fafi',
   },
   {
+    id: 'dad-top-7',
     rank: 7,
     title: 'Good Feeling (Original Mix)',
     artists: 'Nari, Steve Tosi, Dead As Disko',
     label: 'Acetone',
     genre: 'Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/ef/b5/48/efb5482c-ff24-2e28-db77-b630ddbb5abb/mzaf_10692986192416377341.plus.aac.p.m4a',
+    songUrl: 'https://music.apple.com/us/album/good-feeling/1670466396?i=1670466398',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Good+Feeling',
   },
   {
+    id: 'dad-top-8',
     rank: 8,
     title: 'Like That (Original Mix)',
     artists: 'Tom Silver, Dead As Disko',
     label: 'G*High',
     genre: 'Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/22/d1/21/22d12119-2e9b-325f-b3c7-623ccfe2329d/mzaf_4524589170756247961.plus.aac.p.m4a',
+    songUrl: 'https://music.apple.com/us/album/like-that/1708221905?i=1708221910',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Like+That',
   },
   {
+    id: 'dad-top-9',
     rank: 9,
     title: 'Wanna See You Work (Original Mix)',
     artists: 'Nari, Steve Tosi, Dead As Disko, Tom Silver',
     label: 'Acetone',
     genre: 'Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/5a/06/76/5a0676c8-d553-3072-5342-7d12bc5be5fa/mzaf_6685510311515022263.plus.aac.p.m4a',
+    songUrl: 'https://music.apple.com/us/album/wanna-see-you-work/1682865539?i=1682865540',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+Wanna+See+You+Work',
   },
   {
+    id: 'dad-top-10',
     rank: 10,
     title: 'About You Now (Original Mix)',
     artists: 'Nari, Tom Silver, Steve Tosi, Dead As Disko',
     label: 'Acetone',
     genre: 'Funky House',
-    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/11/24/fd1124af-3bb2-afcc-3c24-44a26de01963/mzaf_6643236242953472138.plus.aac.p.m4a',
+    songUrl: 'https://music.apple.com/us/album/about-you-now/6838863012?i=6838863022',
+    beatportUrl: 'https://www.beatport.com/search/tracks?q=Dead+As+Disko+About+You+Now',
   },
 ];
 
@@ -808,6 +846,9 @@ export interface CompilationAlbum {
   title: string;
   year: string;
   label?: string;
+  featuredTrack?: string;
+  previewUrl?: string;
+  albumUrl: string;
 }
 
 export const COMPILATION_ALBUMS: CompilationAlbum[] = [
@@ -815,55 +856,101 @@ export const COMPILATION_ALBUMS: CompilationAlbum[] = [
     id: 'comp-music-fashion-3',
     title: 'Music & Fashion (The Deep-House Shows), Vol. 3',
     year: '2023',
+    label: 'Elements of Life',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://p.scdn.co/mp3-preview/4dd3b4e445d4d2b3e4111cf55a281c771587739e',
+    albumUrl:
+      'https://open.spotify.com/search/Music%20%26%20Fashion%20(The%20Deep-House%20Shows)%2C%20Vol.%203',
   },
   {
     id: 'comp-summer-feeling-4',
     title: 'Summer Feeling (Deep-House Highlights), Vol. 4',
     year: '2023',
     label: 'WMG',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/b6/1d/c7b61d02-c1cd-8da1-711e-ceff0d63f255/mzaf_2914231470286269996.plus.aac.p.m4a',
+    albumUrl: 'https://music.apple.com/us/album/do-it-now/1784506374?i=1784506395',
   },
   {
     id: 'comp-go-deep-3',
     title: 'Go Deep, Vol. 3',
     year: '2023',
+    featuredTrack: 'From Madrigal With Love (Brasco Remix)',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/5f/92/3f/5f923fa5-7369-796c-c2fe-fc74704b0212/mzaf_16636147646521278478.plus.aac.p.m4a',
+    albumUrl:
+      'https://music.apple.com/us/album/from-madrigal-with-love-brasco-remix/1679469551?i=1679469773',
   },
   {
     id: 'comp-anytime-deep-house-3',
     title: 'Anytime Is Deep-House Time, Vol. 3',
     year: '2023',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/05/5d/5d/055d5d77-24d1-f15e-e73f-ab22fc3f8dde/mzaf_1946625937845544767.plus.aac.p.m4a',
+    albumUrl: 'https://music.apple.com/us/album/do-it-now/1661607063?i=1661607143',
   },
   {
     id: 'comp-ibiza-winter-2023',
     title: 'Ibiza Winter Island 2023 (The Deep-House Edition)',
     year: '2022',
+    featuredTrack: 'From Madrigal With Love · Just Dennis',
+    previewUrl:
+      'https://p.scdn.co/mp3-preview/d90d0650ff41545f409499fe0d1a68b9566f01d0',
+    albumUrl:
+      'https://music.apple.com/us/album/ibiza-winter-island-2023-the-deep-house-edition/1670395591',
   },
   {
     id: 'comp-deep-house-atmosphere-3',
     title: 'Deep-House Atmosphere, Vol. 3',
     year: '2022',
     label: 'Urban GorillazY',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/59/b9/cf59b903-3232-7448-960b-e06231391bda/mzaf_107901156968855052.plus.aac.p.m4a',
+    albumUrl: 'https://music.apple.com/us/album/do-it-now/1611660525?i=1611660538',
   },
   {
     id: 'comp-i-am-deep-house-3',
     title: 'I Am Deep-House (Groovy Shakers), Vol. 3',
     year: '2021',
     label: 'Urban GorillazY',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/cc/15/6fcc1539-78df-0dcd-09be-3201f8ec9d9c/mzaf_10577147039893176867.plus.aac.p.m4a',
+    albumUrl: 'https://music.apple.com/us/album/do-it-now/1587264171?i=1587264182',
   },
   {
     id: 'comp-a-deeper-love-2',
     title: 'A Deeper Love, Vol. 2',
     year: '2018',
+    featuredTrack: 'From Madrigal With Love · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/b1/80/0fb1800b-c483-1d39-5759-bd3018a9c200/mzaf_4357229557422095990.plus.aac.p.m4a',
+    albumUrl:
+      'https://music.apple.com/us/album/from-madrigal-with-love/1802926348?i=1802926350',
   },
   {
     id: 'comp-this-is-ibiza',
     title: 'This Is Ibiza',
     year: '2015',
+    featuredTrack: 'This Is Madrigal Ibiza · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/Music3/v4/7f/9c/43/7f9c436e-e261-a9d7-0f88-b12212868d80/mzaf_3715587711456337733.plus.aac.p.m4a',
+    albumUrl:
+      'https://music.apple.com/us/album/this-is-madrigal-ibiza/952827622?i=952827627',
   },
   {
     id: 'comp-treasures-deep-4',
     title: 'Treasures Of The Deep, Pt. 4',
     year: '2014',
     label: 'Poolside Recordings',
+    featuredTrack: 'Do It Now · Just Dennis',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/2a/79/94/2a79948a-035d-dcd9-d6eb-336e2d86cabe/mzaf_4600460729612816003.plus.aac.p.m4a',
+    albumUrl: 'https://music.apple.com/us/album/do-it-now/921239149?i=921239158',
   },
 ];
 

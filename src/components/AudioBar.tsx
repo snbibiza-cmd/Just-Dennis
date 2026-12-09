@@ -8,6 +8,7 @@ export interface AudioTrackPayload {
   artworkUrl?: string;
   previewUrl: string;
   spotifyUrl: string;
+  songLabel?: string;
 }
 
 interface AudioBarProps {
@@ -175,7 +176,7 @@ export function AudioBar({
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors"
           >
-            <span>Spotify</span>
+            <span>{currentTrack.songLabel || 'Open Song'}</span>
             <ExternalLink className="w-3 h-3 text-[#D4AF37]" aria-hidden="true" />
           </a>
 
