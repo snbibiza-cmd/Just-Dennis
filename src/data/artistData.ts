@@ -826,6 +826,8 @@ export const NOTABLE_VENUES: { name: string; location: string }[] = [
   { name: 'Nassau Beach', location: "Playa d'en Bossa · Ibiza" },
   { name: 'Viva Ibiza Festival', location: 'Festival' },
   { name: 'La Troya Ibiza', location: 'Amsterdam Edition' },
+  { name: 'Solar Festival', location: 'Festival · Netherlands' },
+  { name: 'Mysteryland', location: 'Festival · Netherlands' },
 ];
 
 export const SHORT_PRESS_BIO = `JUST DENNIS is an international DJ and music producer whose journey in electronic dance music began in the late 1990s. With approximately 12 years living and performing in Ibiza at venues including Amnesia, Blue Marlin, Guarana, Madrigal and Nassau Beach, alongside his radio history with ONLY DJ'S on Fresh FM, his signature style spans the spectrum of modern House music—from the driving rhythms of Tech House and Melodic House to the vibrant, vocal-driven energy of Funky House and Dance-Pop, alongside dynamic remixes. His musical journey also includes Dead As Disko, the collaboration behind the internationally successful release "Show Me Love," featuring the legendary Robin S. With years of experience, JUST DENNIS continues to evolve his sound and identity as a DJ and producer, seamlessly blending the foundational influences of Amsterdam and Ibiza with the pulse of the global electronic music scene.`;

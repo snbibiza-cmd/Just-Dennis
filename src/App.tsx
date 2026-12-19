@@ -58,15 +58,6 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const handlePlayFeaturedMix = () => {
-    if (!currentTrack && previewPlaylist.length > 0) {
-      setCurrentTrack(previewPlaylist[0]);
-      setIsPlaying(true);
-    } else if (currentTrack) {
-      setIsPlaying(true);
-    }
-  };
-
   const handlePlayTrack = (track: AudioTrackPayload) => {
     if (currentTrack?.id === track.id) {
       setIsPlaying((prev) => !prev);
@@ -93,10 +84,7 @@ export default function App() {
 
       <main className="flex-1">
         {/* PART 1: THE PROMOTER HOOK (Landing Page Experience) */}
-        <Hero
-          onPlayFeaturedMix={handlePlayFeaturedMix}
-          onJumpToPressKit={() => scrollToSection('press-kit')}
-        />
+        <Hero />
 
         <IntroSection />
 
