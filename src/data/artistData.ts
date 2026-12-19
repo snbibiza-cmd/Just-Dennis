@@ -954,4 +954,38 @@ export const COMPILATION_ALBUMS: CompilationAlbum[] = [
   },
 ];
 
+export interface LiveSetItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+  description: string;
+  soundcloudUrl: string;
+  trackId: string;
+  artworkUrl: string;
+}
 
+export const LIVE_SETS: LiveSetItem[] = [
+  {
+    id: 'live-set-we-love-80s-90s-vol-5',
+    title: "We Love 80's & 90's — Volume 5 (2027)",
+    subtitle: 'Live Set · Classics & Dancefloor Anthems',
+    tag: 'Live Set · 2027',
+    description:
+      "Back with Volume 5! A live set full of the 80's and 90's classics you know, the ones you forgot you loved, and the ones that still fill the dancefloor every single time.",
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/recording-2024-11-24-155344',
+    trackId: '2450513994',
+    artworkUrl: 'https://i1.sndcdn.com/artworks-o8v1mlGsRJn7WWWc-6v8rWA-t500x500.jpg',
+  },
+  {
+    id: 'live-set-promo-mix',
+    title: 'JUST DENNIS — Promo Mix',
+    subtitle: 'Official Promoter Showcase Mix',
+    tag: 'Promo Mix',
+    description:
+      'Official promo mix capturing the signature JUST DENNIS sound — built for clubs, sunset beach venues, and international festival stages.',
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
+    trackId: '2446857954',
+    artworkUrl: 'https://i1.sndcdn.com/artworks-b0g5NXw7oikoFHs7-N5oDQg-t500x500.jpg',
+  },
+];

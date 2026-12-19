@@ -8,6 +8,7 @@ import { AudioBar, AudioTrackPayload } from './components/AudioBar';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { IntroSection } from './components/IntroSection';
 import { Navbar } from './components/Navbar';
 import { PromoterToolkitSection } from './components/PromoterToolkitSection';
 import { SoundAndLiveSection } from './components/SoundAndLiveSection';
@@ -96,6 +97,8 @@ export default function App() {
           onPlayFeaturedMix={handlePlayFeaturedMix}
           onJumpToPressKit={() => scrollToSection('press-kit')}
         />
+
+        <IntroSection />
 
         <SoundAndLiveSection
           currentTrackId={currentTrack?.id ?? null}

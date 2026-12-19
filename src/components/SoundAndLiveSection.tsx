@@ -13,6 +13,7 @@ import {
   DEAD_AS_DISKO_BEATPORT_TOP10,
   DEAD_AS_DISKO_BEATPORT_URL,
   DEAD_AS_DISKO_BEATSTATS_URL,
+  LIVE_SETS,
   STUDIO25_SHOP_URL,
   VERIFIED_VIDEOS,
 } from '../data/artistData';
@@ -31,6 +32,7 @@ export function SoundAndLiveSection({
 }: SoundAndLiveSectionProps) {
   const [showAllCompilations, setShowAllCompilations] = useState(false);
   const [playingVideoIds, setPlayingVideoIds] = useState<Record<string, boolean>>({});
+  const [playingSetIds, setPlayingSetIds] = useState<Record<string, boolean>>({});
 
   const visibleCompilations = showAllCompilations
     ? COMPILATION_ALBUMS
@@ -40,9 +42,160 @@ export function SoundAndLiveSection({
     setPlayingVideoIds((prev) => ({ ...prev, [id]: true }));
   };
 
+  const activateSet = (id: string) => {
+    setPlayingSetIds((prev) => ({ ...prev, [id]: true }));
+  };
+
   return (
     <div className="bg-[#263544] text-white">
-      {/* ============ PART 1 · SOUND & DISCOGRAPHY — FEATURED ON COMPILATIONS (#263544) ============ */}
+      {/* ============ 01. LIVE SETS & PROMO MIXES WITH VISUAL ARTWORK (#263544) ============ */}
+      <section
+        id="live-sets"
+        aria-labelledby="live-sets-heading"
+        className="py-8 lg:py-11 bg-[#263544] border-b border-[#455A6E]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1">
+                01. Live Sets &amp; Promo Mixes
+              </p>
+              <h2
+                id="live-sets-heading"
+                className="font-[var(--font-display)] text-2xl sm:text-3xl font-bold tracking-tight text-white"
+              >
+                Featured Live Sets
+              </h2>
+            </div>
+
+            <a
+              href="https://soundcloud.com/just-dennis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap self-start sm:self-auto"
+            >
+              <span>All Sets on SoundCloud</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {LIVE_SETS.map((set) => {
+              const isLoaded = Boolean(playingSetIds[set.id]);
+              return (
+                <article
+                  key={set.id}
+                  className="rounded-2xl border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37]/80 overflow-hidden shadow-lg transition-colors flex flex-col"
+                >
+                  {isLoaded ? (
+                    <div className="flex flex-col flex-1">
+                      <div className="relative h-[220px] sm:h-[260px] w-full bg-[#1C2834]">
+                        <iframe
+                          title={set.title}
+                          src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(
+                            `https://api.soundcloud.com/tracks/${set.trackId}`
+                          )}&color=%23D4AF37&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=true`}
+                          allow="autoplay; encrypted-media"
+                          className="w-full h-full border-0"
+                        />
+                      </div>
+                      <div className="px-4 sm:px-5 py-3.5 border-t border-[#455A6E] flex flex-wrap items-center justify-between gap-2.5">
+                        <div className="min-w-0">
+                          <a
+                            href={set.soundcloudUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-[var(--font-display)] text-base font-bold text-white hover:text-[#D4AF37] transition-colors leading-snug truncate block"
+                          >
+                            {set.title}
+                          </a>
+                          <p className="text-[11px] text-[#D4AF37] font-semibold">
+                            {set.subtitle}
+                          </p>
+                        </div>
+                        <a
+                          href={set.soundcloudUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#455A6E] bg-[#1C2834] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+                        >
+                          <span>SoundCloud</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col sm:flex-row flex-1">
+                      <button
+                        type="button"
+                        onClick={() => activateSet(set.id)}
+                        aria-label={`Play ${set.title}`}
+                        className="group relative aspect-square sm:w-[220px] lg:w-[230px] bg-[#1C2834] overflow-hidden shrink-0 cursor-pointer text-left"
+                      >
+                        <img
+                          src={set.artworkUrl}
+                          alt={set.title}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
+                        />
+                        <div className="absolute inset-0 bg-[#1C2834]/35 group-hover:bg-[#1C2834]/20 transition-colors flex items-center justify-center">
+                          <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#D4AF37] group-hover:bg-[#B89327] text-[#0F171F] shadow-xl transition-transform duration-200 group-hover:scale-105">
+                            <Play className="w-6 h-6 fill-current ml-0.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-0.5 rounded-md border border-[#D4AF37]/60 bg-[#1C2834]/90 backdrop-blur-xs text-[11px] font-bold text-[#D4AF37]">
+                          {set.tag}
+                        </span>
+                      </button>
+
+                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 sm:border-l border-t sm:border-t-0 border-[#455A6E]">
+                        <div>
+                          <p className="text-[11px] font-semibold text-[#D4AF37] mb-1">
+                            {set.subtitle}
+                          </p>
+                          <a
+                            href={set.soundcloudUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-[var(--font-display)] text-lg font-bold text-white hover:text-[#D4AF37] transition-colors leading-snug block"
+                          >
+                            {set.title}
+                          </a>
+                          <p className="text-xs sm:text-sm text-[#D1DCE5] mt-2 leading-relaxed">
+                            {set.description}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-2">
+                          <button
+                            type="button"
+                            onClick={() => activateSet(set.id)}
+                            className="inline-flex items-center gap-1.5 min-h-[38px] px-4 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#B89327] text-[#0F171F] text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                          >
+                            <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                            <span>Play Live Set</span>
+                          </button>
+                          <a
+                            href={set.soundcloudUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#1C2834] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+                          >
+                            <span>SoundCloud</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 02. SOUND & DISCOGRAPHY — FEATURED ON COMPILATIONS (#263544) ============ */}
       <section
         id="sound"
         aria-labelledby="sound-heading"
@@ -53,7 +206,7 @@ export function SoundAndLiveSection({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
             <div className="max-w-xl">
               <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1">
-                01. Sound &amp; Discography
+                02. Sound &amp; Discography
               </p>
               <h2
                 id="sound-heading"
@@ -338,7 +491,7 @@ export function SoundAndLiveSection({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1.5">
-                02. Live Energy &amp; YouTube Remixes
+                03. Live Energy &amp; YouTube Remixes
               </p>
               <h2
                 id="live-energy-heading"
