@@ -4,6 +4,7 @@ const INTRO_PARAGRAPHS = [
   'Music has been part of my life for as long as I can remember. From Amsterdam to Ibiza and beyond, my journey has taken me through different music scenes, projects and experiences.',
   "My sound is rooted in House Music, from Funky and Jackin' House to Melodic House and modern Dance. For me, music is about putting passion, energy and heart into every track. I want people to feel the emotions, connect with the melodies and experience the energy when they listen.",
   'Alongside JUST DENNIS, I am also part of DEAD AS DISKO, another project I am proud of in my journey as a producer and artist.',
+  'For more musical experiments, I am also part of Brendan & Dennis and Island Kings.',
   "I'm here to create, share and keep doing what I love.",
 ];
 

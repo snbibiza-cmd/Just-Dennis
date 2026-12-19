@@ -491,17 +491,19 @@ export function SoundAndLiveSection({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1.5">
-                03. Live Energy &amp; YouTube Remixes
+                03. Music Video Releases &amp; Live Energy
               </p>
               <h2
                 id="live-energy-heading"
                 className="font-[var(--font-display)] text-3xl sm:text-4xl font-bold tracking-tight text-white"
               >
-                Featured Remixes &amp; Live Showcase
+                Music Video Releases &amp; Remixes
               </h2>
               <p className="text-sm text-[#D1DCE5] mt-2 leading-relaxed">
-                Stream the latest official YouTube remixes and productions directly below, or
-                subscribe for new club uploads and edits.
+                Stream official YouTube music video releases, remixes, and Studio 25 Music mixes
+                directly below. For more musical experiments, check out{' '}
+                <span className="text-white font-semibold">Brendan &amp; Dennis</span> and{' '}
+                <span className="text-white font-semibold">Island Kings</span>.
               </p>
             </div>
 
@@ -516,12 +518,12 @@ export function SoundAndLiveSection({
                 <span>Subscribe @OfficialJustDennis</span>
               </a>
               <a
-                href="https://www.youtube.com/@OfficialJustDennis"
+                href="https://www.youtube.com/@Studio25music/featured"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
               >
-                <span>All YouTube Uploads</span>
+                <span>@Studio25music</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
               </a>
             </div>

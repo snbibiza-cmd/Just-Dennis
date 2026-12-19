@@ -649,6 +649,46 @@ export const VERIFIED_VIDEOS: VideoItem[] = [
     genre: 'Tropical / Funky House',
     category: 'remixes',
   },
+  {
+    id: 'i-need-your-love',
+    youtubeId: 'RZbp5Yyok74',
+    title: 'I Need Your Love (Official Video)',
+    credits: 'Dennis & Brendan · Studio 25 Music',
+    genre: 'Funky House · Official Video',
+    category: 'originals',
+  },
+  {
+    id: 'waiting-for-you-official',
+    youtubeId: 'x1iq2---5zA',
+    title: 'Waiting For You (Official Video)',
+    credits: 'Just Dennis & Brendan Kinsella · Studio 25 Music',
+    genre: 'Melodic · Official Video',
+    category: 'originals',
+  },
+  {
+    id: 'waiting-for-you-dubstep',
+    youtubeId: 'AZL8IXpktLk',
+    title: 'Waiting For You (Dubstep Version)',
+    credits: 'Just Dennis & Brendan Kinsella · Studio 25 Music',
+    genre: 'Dubstep · Official Video',
+    category: 'originals',
+  },
+  {
+    id: 'beach-day-lagoon-mix',
+    youtubeId: 'LM3P0WWI658',
+    title: 'Beach Day Lagoon — Nostalgic Tropical Chill House Mix',
+    credits: 'Studio 25 Music · 80s & 90s Remixes (106 min)',
+    genre: 'Tropical Chill House Mix',
+    category: 'remixes',
+  },
+  {
+    id: 'beach-day-mix',
+    youtubeId: 'wgVzhHKC7M0',
+    title: 'Beach Day — Tropical Chill House Mix',
+    credits: 'Studio 25 Music · Summer Vibes & Deep House Grooves',
+    genre: 'Tropical Chill House Mix',
+    category: 'remixes',
+  },
 ];
 
 export const CAREER_MILESTONES: CareerMilestone[] = [
@@ -796,7 +836,7 @@ export const FULL_PRESS_BIO_180 = `JUST DENNIS is an international DJ and music 
 
 Living and working in Ibiza for approximately 12 years, JUST DENNIS became embedded in the island's leading nightlife circuit, performing at iconic venues including Ushuaïa (The Tower), Amnesia, Blue Marlin, The Zoo Project, Guarana, No Name Beachclub, Madrigal, and Nassau Beach alongside international festival bookings.
 
-His signature sound seamlessly bridges Tech House, Melodic House, Funky House, Dance-Pop, and bespoke club remixes. Alongside his solo catalogue, his work includes Dead As Disko—the collaboration behind the internationally acclaimed "Show Me Love" featuring Robin S, exceeding 1.17M+ Spotify streams and reaching #1 on Beatport's Funky House chart. Operating through Studio 25 and TWNTY5 Records, JUST DENNIS brings Amsterdam-forged precision and Ibiza sunset-to-late-night energy to dancefloors worldwide.`;
+His signature sound seamlessly bridges Tech House, Melodic House, Funky House, Dance-Pop, and bespoke club remixes. Alongside his solo catalogue, his work includes Dead As Disko—the collaboration behind the internationally acclaimed "Show Me Love" featuring Robin S, exceeding 1.17M+ Spotify streams and reaching #1 on Beatport's Funky House chart—as well as Brendan & Dennis and Island Kings for further musical experiments. Operating through Studio 25 and TWNTY5 Records, JUST DENNIS brings Amsterdam-forged precision and Ibiza sunset-to-late-night energy to dancefloors worldwide.`;
 
 export const PRESS_PHOTO_PACK = [
   {
