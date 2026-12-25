@@ -2,10 +2,23 @@ import { ArrowUp } from 'lucide-react';
 import { OFFICIAL_PROFILES } from '../data/artistData';
 import { ArtistLogo } from './ArtistLogo';
 
+const FOOTER_PROFILE_NAMES = [
+  'Spotify',
+  'SoundCloud',
+  'YouTube',
+  'Instagram',
+  'Facebook',
+  'Beatport',
+];
+
 export function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const footerProfiles = FOOTER_PROFILE_NAMES.map((name) =>
+    OFFICIAL_PROFILES.find((profile) => profile.name === name)
+  ).filter((profile): profile is NonNullable<typeof profile> => Boolean(profile));
 
   return (
     <footer className="border-t border-[#455A6E] bg-[#1C2834] text-white">
@@ -14,7 +27,7 @@ export function Footer() {
           <div>
             <ArtistLogo variant="light" className="w-[168px]" />
             <p className="text-sm text-[#D1DCE5] mt-2">
-              Years of Experience in House Music. Modern Sound. Distinctive Energy.
+              Amsterdam - Ibiza - Beyond
             </p>
           </div>
 
@@ -22,7 +35,7 @@ export function Footer() {
             aria-label="Official artist profiles"
             className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-[#D1DCE5]"
           >
-            {OFFICIAL_PROFILES.map((profile) => (
+            {footerProfiles.map((profile) => (
               <a
                 key={profile.name}
                 href={profile.url}
@@ -38,7 +51,7 @@ export function Footer() {
 
         <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#D1DCE5]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <p>© 2026 JUST DENNIS. Amsterdam · Ibiza · Worldwide.</p>
+            <p>© 2026 JUST DENNIS. Amsterdam - Ibiza - Beyond.</p>
             <a
               href="mailto:TWNTY5records@gmail.com?subject=JUST%20DENNIS%20Booking%20Inquiry"
               className="text-[#D4AF37] hover:text-white transition-colors font-semibold"

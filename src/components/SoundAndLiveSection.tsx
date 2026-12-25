@@ -85,7 +85,7 @@ export function SoundAndLiveSection({
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#D4AF37]">
-                  <span>Listen on SoundCloud</span>
+                  <span>{format.buttonLabel}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>

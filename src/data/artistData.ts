@@ -832,13 +832,13 @@ export const NOTABLE_VENUES: { name: string; location: string }[] = [
 
 export const SHORT_PRESS_BIO = `JUST DENNIS is an international DJ and music producer whose journey in electronic dance music began in the late 1990s. With approximately 12 years living and performing in Ibiza at venues including Amnesia, Blue Marlin, Guarana, Madrigal and Nassau Beach, alongside his radio history with ONLY DJ'S on Fresh FM, his signature style spans the spectrum of modern House music—from the driving rhythms of Tech House and Melodic House to the vibrant, vocal-driven energy of Funky House and Dance-Pop, alongside dynamic remixes. His musical journey also includes Dead As Disko, the collaboration behind the internationally successful release "Show Me Love," featuring the legendary Robin S. With years of experience, JUST DENNIS continues to evolve his sound and identity as a DJ and producer, seamlessly blending the foundational influences of Amsterdam and Ibiza with the pulse of the global electronic music scene.`;
 
-export const SHORT_FLYER_BIO_50 = `International DJ and producer JUST DENNIS blends years of experience across Amsterdam and Ibiza club heritage into hypnotic Tech House, Melodic House, Funky House, Dance-Pop, and official remixes. Performed at Amnesia, Ushuaïa, Blue Marlin, The Zoo Project, Guarana, Madrigal, and Nassau Beach, and co-creator of Dead As Disko ("Show Me Love" feat. Robin S).`;
+export const SHORT_FLYER_BIO_50 = `International DJ and producer JUST DENNIS brings 12 years of Amsterdam and Ibiza club culture to beach clubs, clubs and festivals with funky, melodic and tech house. He has performed at Amnesia, Ushuaïa and Blue Marlin and is co-creator of Dead As Disko, Show Me Love feat. Robin S.`;
 
-export const FULL_PRESS_BIO_180 = `JUST DENNIS is an international DJ and music producer with years of experience in electronic dance music. Beginning in the late 1990s during the BPM Dance era and hosting the weekly Friday radio broadcast ONLY DJ'S on Fresh FM, he honed a distinct feel for groove, rhythm, and club architecture from early vinyl booths to contemporary digital stages.
+export const FULL_PRESS_BIO_180 = `JUST DENNIS is an international DJ and music producer rooted in Amsterdam - Ibiza - Beyond. Beginning in the late 1990s during the BPM Dance era and hosting the weekly Friday radio broadcast ONLY DJ'S on Fresh FM, he built a distinct feel for groove, rhythm, and club culture from vinyl booths to modern digital stages.
 
-Living and working in Ibiza for approximately 12 years, JUST DENNIS became embedded in the island's leading nightlife circuit, performing at iconic venues including Ushuaïa (The Tower), Amnesia, Blue Marlin, The Zoo Project, Guarana, No Name Beachclub, Madrigal, and Nassau Beach alongside international festival bookings.
+Living and working in Ibiza for approximately 12 years, JUST DENNIS performed across the island's leading nightlife circuit, including Ushuaïa (The Tower), Amnesia, Blue Marlin, The Zoo Project, Guarana, No Name Beachclub, Madrigal, and Nassau Beach, alongside international festival appearances such as Solar Festival and Mysteryland.
 
-His signature sound seamlessly bridges Tech House, Melodic House, Funky House, Dance-Pop, and bespoke club remixes. Alongside his solo catalogue, his work includes Dead As Disko—the collaboration behind the internationally acclaimed "Show Me Love" featuring Robin S, exceeding 1.17M+ Spotify streams and reaching #1 on Beatport's Funky House chart—as well as Brendan & Dennis and Island Kings for further musical experiments. Operating through Studio 25 and TWNTY5 Records, JUST DENNIS brings Amsterdam-forged precision and Ibiza sunset-to-late-night energy to dancefloors worldwide.`;
+His signature sound focuses on funky, melodic and tech house built for beach clubs, clubs and festivals. Alongside his solo catalogue, he is co-creator of Dead As Disko—the collaboration behind "Show Me Love" featuring Robin S, exceeding 1.17M+ Spotify streams. Operating through Studio 25 and TWNTY5 Records, JUST DENNIS brings Amsterdam-forged precision and Ibiza energy to dancefloors worldwide.`;
 
 export const PRESS_PHOTO_PACK = [
   {
@@ -1011,6 +1011,7 @@ export interface BookableFormatItem {
   id: string;
   title: string;
   description: string;
+  buttonLabel: string;
   soundcloudUrl: string;
 }
 
@@ -1019,18 +1020,21 @@ export const BOOKABLE_FORMATS: BookableFormatItem[] = [
     id: 'format-sunset-beach',
     title: 'Sunset & Beach Club',
     description: 'Funky, melodic and tropical house for golden hour into night.',
+    buttonLabel: 'Play Promo Mix',
     soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
   },
   {
     id: 'format-club-festival',
     title: 'Club & Festival',
     description: 'Tech house and peak time house built for a full dancefloor.',
+    buttonLabel: 'Play Promo Mix',
     soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
   },
   {
     id: 'format-classics-party',
     title: 'Classics Party',
     description: "80s and 90s anthems everyone knows, mixed for today's dancefloor.",
+    buttonLabel: 'Play Classics Set',
     soundcloudUrl: 'https://soundcloud.com/just-dennis/recording-2024-11-24-155344',
   },
 ];

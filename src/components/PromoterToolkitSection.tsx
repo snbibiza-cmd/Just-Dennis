@@ -16,6 +16,7 @@ import {
   NOTABLE_VENUES,
   PRESS_PHOTO_PACK,
   SHORT_FLYER_BIO_50,
+  STUDIO25_SHOP_URL,
 } from '../data/artistData';
 import {
   downloadPressPhotosZip,
@@ -90,7 +91,7 @@ export function PromoterToolkitSection() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div className="max-w-3xl">
               <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-1.5">
-                Part 2 · The Promoter Toolkit (Electronic Press Kit)
+                The Promoter Toolkit (Electronic Press Kit)
               </p>
               <h2
                 id="press-kit-heading"
@@ -123,6 +124,15 @@ export function PromoterToolkitSection() {
                 <span>Dead As Disko · BeatStats Charts</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
               </a>
+              <a
+                href={STUDIO25_SHOP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#455A6E] bg-[#314354] hover:border-[#D4AF37] text-xs font-semibold text-white transition-colors whitespace-nowrap"
+              >
+                <span>Studio 25 Shop</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -148,7 +158,7 @@ export function PromoterToolkitSection() {
                       : 'text-[#D1DCE5] hover:text-white'
                   }`}
                 >
-                  Short Bio (50 Words · Flyers)
+                  Short Bio ({SHORT_FLYER_BIO_50.trim().split(/\s+/).length} Words · Flyers)
                 </button>
                 <button
                   role="tab"
@@ -164,7 +174,7 @@ export function PromoterToolkitSection() {
                       : 'text-[#D1DCE5] hover:text-white'
                   }`}
                 >
-                  Full Bio (180 Words · Press)
+                  Full Bio ({FULL_PRESS_BIO_180.trim().split(/\s+/).length} Words · Press)
                 </button>
               </div>
 

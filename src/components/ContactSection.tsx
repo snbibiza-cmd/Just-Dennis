@@ -207,10 +207,15 @@ export function ContactSection() {
                 Verified Platforms &amp; Stores
               </h3>
               <p className="text-xs text-[#D1DCE5] mb-4">
-                Every streaming profile, BeatStats chart page, Studio 25 shop, and social channel.
+                Official streaming profiles and social channels.
               </p>
               <div className="grid grid-cols-2 gap-2">
-                {OFFICIAL_PROFILES.map((channel) => (
+                {OFFICIAL_PROFILES.filter(
+                  (channel) =>
+                    !['Dead As Disko · Beatport', 'BeatStats', 'Studio 25 Shop'].includes(
+                      channel.name
+                    )
+                ).map((channel) => (
                   <a
                     key={channel.name}
                     href={channel.url}
@@ -241,11 +246,11 @@ export function ContactSection() {
                   </span>
                   <div>
                     <h3 className="font-[var(--font-display)] text-xl font-bold text-white">
-                      Promoter Offer Brief Ready
+                      Booking Enquiry Ready to Send
                     </h3>
                     <p className="text-sm text-[#D1DCE5] mt-1">
-                      Your booking offer summary is structured below. Send it straight via your
-                      email client, Instagram DM, or copy it into your booking dispatch.
+                      No email has been sent yet. Your booking enquiry is formatted below—click
+                      Open in Email App to send it, or copy the text into your own message.
                     </p>
                   </div>
                 </div>
@@ -363,7 +368,7 @@ export function ContactSection() {
                       required
                       value={cityVenue}
                       onChange={(e) => setCityVenue(e.target.value)}
-                      placeholder="e.g. Ibiza · Beach Club / Amsterdam"
+                      placeholder="e.g. Ibiza Beach Club / Amsterdam Club / Festival"
                       className="w-full min-h-[44px] px-3.5 py-2 rounded-lg border border-[#455A6E] bg-[#1C2834] text-sm text-white placeholder:text-[#96AAB9] focus:border-[#D4AF37] focus:outline-none transition-colors"
                     />
                   </div>
@@ -423,10 +428,10 @@ export function ContactSection() {
                     className="inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#B89327] text-[#0F171F] text-sm font-bold transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Prepare Booking Offer</span>
+                    <span>Send Booking Enquiry</span>
                   </button>
                   <span className="text-xs text-[#D1DCE5]">
-                    Amsterdam · Ibiza · Worldwide travel
+                    Amsterdam - Ibiza - Beyond · Worldwide bookings
                   </span>
                 </div>
               </form>

@@ -19,9 +19,9 @@ const CREDIBILITY_STATS = [
     detail: 'Ibiza & International',
   },
   {
-    value: 'Amsterdam - Ibiza - Beyond',
-    label: 'Worldwide Bookings',
-    detail: 'Beach Clubs · Clubs · Festivals',
+    value: 'Worldwide Bookings',
+    label: 'Beach Clubs · Clubs · Festivals',
+    detail: 'Amsterdam - Ibiza - Beyond',
   },
 ];
 
