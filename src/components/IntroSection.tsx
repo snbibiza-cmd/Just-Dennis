@@ -1,11 +1,8 @@
 import { ASSET_IMAGES } from '../data/artistData';
 
 const INTRO_PARAGRAPHS = [
-  'Music has been part of my life for as long as I can remember. From Amsterdam to Ibiza and beyond, my journey has taken me through different music scenes, projects and experiences.',
-  "My sound is rooted in House Music, from Funky and Jackin' House to Melodic House and modern Dance. For me, music is about putting passion, energy and heart into every track. I want people to feel the emotions, connect with the melodies and experience the energy when they listen.",
-  'Alongside JUST DENNIS, I am also part of DEAD AS DISKO, another project I am proud of in my journey as a producer and artist.',
-  'For more musical experiments, I am also part of Brendan & Dennis and Island Kings.',
-  "I'm here to create, share and keep doing what I love.",
+  "My sound is rooted in house music, from funky and jackin' house to melodic and tech house. Alongside my solo releases, I am co-creator of Dead As Disko.",
+  'For me, every set is about energy, emotion and bringing people together on the dancefloor.',
 ];
 
 export function IntroSection() {
@@ -30,7 +27,7 @@ export function IntroSection() {
 
           <div className="md:col-span-8 lg:col-span-9">
             <p className="text-xs font-semibold tracking-wider text-[#D4AF37] mb-2">
-              Introduction
+              About
             </p>
             <h2
               id="intro-heading"
@@ -44,10 +41,6 @@ export function IntroSection() {
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
-
-            <p className="mt-4 pt-3.5 border-t border-[#455A6E] font-[var(--font-display)] text-base sm:text-lg font-bold text-[#D4AF37]">
-              Thanks for being part of the journey!
-            </p>
           </div>
         </div>
       </div>

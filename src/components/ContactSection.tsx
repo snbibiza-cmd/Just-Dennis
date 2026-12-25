@@ -5,8 +5,8 @@ import { OFFICIAL_PROFILES } from '../data/artistData';
 const BOOKING_EMAIL = 'TWNTY5records@gmail.com';
 
 const BUDGET_TIERS = [
-  'Club Headliner (€1,500 – €3,000)',
-  'Festival / Main Stage (€3,000 – €6,000+)',
+  'Club Headliner',
+  'Festival / Main Stage',
   'Beach Club / Sunset Residency',
   'Remix / Studio Commission',
   'Negotiable / To Be Discussed',

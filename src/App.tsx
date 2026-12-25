@@ -12,45 +12,22 @@ import { IntroSection } from './components/IntroSection';
 import { Navbar } from './components/Navbar';
 import { PromoterToolkitSection } from './components/PromoterToolkitSection';
 import { SoundAndLiveSection } from './components/SoundAndLiveSection';
-import {
-  COMPILATION_ALBUMS,
-  DEAD_AS_DISKO_BEATPORT_TOP10,
-  JUST_DENNIS_PRODUCTIONS,
-} from './data/artistData';
+import { SELECTED_RELEASES } from './data/artistData';
 
 export default function App() {
   const [currentTrack, setCurrentTrack] = useState<AudioTrackPayload | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
   const previewPlaylist = useMemo<AudioTrackPayload[]>(() => {
-    return [
-      ...JUST_DENNIS_PRODUCTIONS.filter((p) => p.previewUrl).map((p) => ({
-        id: p.id,
-        title: p.title,
-        subtitle: p.credits,
-        artworkUrl: p.artworkUrl,
-        previewUrl: p.previewUrl!,
-        spotifyUrl: p.spotifyUrl,
-        songLabel: 'Open on Spotify',
-      })),
-      ...DEAD_AS_DISKO_BEATPORT_TOP10.map((t) => ({
-        id: t.id,
-        title: t.title,
-        subtitle: `${t.artists} · ${t.label}`,
-        artworkUrl: t.artworkUrl,
-        previewUrl: t.previewUrl,
-        spotifyUrl: t.songUrl,
-        songLabel: t.songUrl.includes('spotify.com') ? 'Open on Spotify' : 'Open Song',
-      })),
-      ...COMPILATION_ALBUMS.filter((c) => c.previewUrl).map((c) => ({
-        id: c.id,
-        title: c.featuredTrack || c.title,
-        subtitle: c.title,
-        previewUrl: c.previewUrl!,
-        spotifyUrl: c.albumUrl,
-        songLabel: 'Open Compilation',
-      })),
-    ];
+    return SELECTED_RELEASES.filter((r) => r.previewUrl).map((r) => ({
+      id: r.id,
+      title: r.title,
+      subtitle: `${r.credits} · ${r.meta}`,
+      artworkUrl: r.artworkUrl,
+      previewUrl: r.previewUrl!,
+      spotifyUrl: r.spotifyUrl,
+      songLabel: 'Open on Spotify',
+    }));
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -74,10 +51,10 @@ export default function App() {
       }`}
     >
       <a
-        href="#sound"
+        href="#live-sets"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#D4AF37] focus:text-[#0F171F] focus:text-sm focus:font-bold"
       >
-        Skip to sound showcase
+        Skip to listen section
       </a>
 
       <Navbar onBookClick={() => scrollToSection('contact')} />
@@ -86,13 +63,13 @@ export default function App() {
         {/* PART 1: THE PROMOTER HOOK (Landing Page Experience) */}
         <Hero />
 
-        <IntroSection />
-
         <SoundAndLiveSection
           currentTrackId={currentTrack?.id ?? null}
           isPlaying={isPlaying}
           onPlayTrack={handlePlayTrack}
         />
+
+        <IntroSection />
 
         {/* PART 2: THE PROMOTER TOOLKIT (Press Kit & Booking) */}
         <PromoterToolkitSection />

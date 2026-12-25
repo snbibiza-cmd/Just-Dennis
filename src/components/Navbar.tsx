@@ -7,8 +7,8 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'live-sets', label: 'Live Sets' },
-  { id: 'sound', label: 'Sound' },
+  { id: 'live-sets', label: 'Listen' },
+  { id: 'sound', label: 'Music' },
   { id: 'live-energy', label: 'Live Energy' },
   { id: 'press-kit', label: 'Press Kit' },
 ];

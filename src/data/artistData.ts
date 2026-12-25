@@ -1007,27 +1007,180 @@ export interface LiveSetItem {
   artworkUrl: string;
 }
 
-export const LIVE_SETS: LiveSetItem[] = [
+export interface BookableFormatItem {
+  id: string;
+  title: string;
+  description: string;
+  soundcloudUrl: string;
+}
+
+export const BOOKABLE_FORMATS: BookableFormatItem[] = [
   {
-    id: 'live-set-we-love-80s-90s-vol-5',
-    title: "We Love 80's & 90's — Volume 5 (2027)",
-    subtitle: 'Live Set · Classics & Dancefloor Anthems',
-    tag: 'Live Set · 2027',
-    description:
-      "Back with Volume 5! A live set full of the 80's and 90's classics you know, the ones you forgot you loved, and the ones that still fill the dancefloor every single time.",
-    soundcloudUrl: 'https://soundcloud.com/just-dennis/recording-2024-11-24-155344',
-    trackId: '2450513994',
-    artworkUrl: 'https://i1.sndcdn.com/artworks-o8v1mlGsRJn7WWWc-6v8rWA-t500x500.jpg',
+    id: 'format-sunset-beach',
+    title: 'Sunset & Beach Club',
+    description: 'Funky, melodic and tropical house for golden hour into night.',
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
   },
   {
+    id: 'format-club-festival',
+    title: 'Club & Festival',
+    description: 'Tech house and peak time house built for a full dancefloor.',
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
+  },
+  {
+    id: 'format-classics-party',
+    title: 'Classics Party',
+    description: "80s and 90s anthems everyone knows, mixed for today's dancefloor.",
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/recording-2024-11-24-155344',
+  },
+];
+
+export interface SelectedReleaseItem {
+  id: string;
+  title: string;
+  credits: string;
+  meta: string;
+  artworkUrl?: string;
+  previewUrl?: string;
+  spotifyUrl: string;
+  beatportUrl: string;
+}
+
+export const SELECTED_RELEASES: SelectedReleaseItem[] = [
+  {
+    id: 'show-me-love',
+    title: 'Show Me Love (2021 Disco Rework)',
+    credits: 'Dead As Disko, Robin S',
+    meta: 'G*High · Funky House · 2021',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b2732f2dc0698b71023b9572d2ef',
+    previewUrl: 'https://p.scdn.co/mp3-preview/de89f31e9b97018cdb4b3b660b495273643d4aa1',
+    spotifyUrl: 'https://open.spotify.com/track/0I61tgez6LyKHjnGWKHVbF',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    id: 'prod-do-it-now',
+    title: 'Do It Now',
+    credits: 'Just Dennis · Original Mix',
+    meta: 'House · Tech House · 2014',
+    artworkUrl: 'https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e702545857f093409b356197',
+    previewUrl: 'https://p.scdn.co/mp3-preview/4dd3b4e445d4d2b3e4111cf55a281c771587739e',
+    spotifyUrl: 'https://open.spotify.com/album/2uHSiHNacAvgmm7VV6S4jx',
+    beatportUrl: 'https://www.beatport.com/artist/just-dennis/429019',
+  },
+  {
+    id: 'destiny',
+    title: 'Destiny',
+    credits: 'Dead As Disko, Miss Arias',
+    meta: 'Mukoko Groove · Afro House · 2025',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273d0c2e91f9c703c8ed01b6627',
+    previewUrl: 'https://p.scdn.co/mp3-preview/a0b995405b1e268e6aeb80588b878e8aa3f23548',
+    spotifyUrl: 'https://open.spotify.com/album/4lnxgzOfS26F6k8UGlxHa0',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    id: 'baiana',
+    title: 'Baiana',
+    credits: 'Dead As Disko, 42nd Crew, Miss Arias',
+    meta: 'Mukoko Groove · Afro House · 2024',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273026638505428f351a2bb851c',
+    previewUrl: 'https://p.scdn.co/mp3-preview/ca6ac6da311a880fa31165d41d0a0850419803ab',
+    spotifyUrl: 'https://open.spotify.com/album/7xhegbQtp14L7tOdY8tL0L',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    id: 'earned-it',
+    title: 'Earned It',
+    credits: 'Dead As Disko, Miss Arias',
+    meta: 'G*High · Dance / Pop · 2025',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b273f7f95c6f878c7fe0195de5d3',
+    previewUrl: 'https://p.scdn.co/mp3-preview/8e667ce139a8043fe193ec55abdf303cbe16e594',
+    spotifyUrl: 'https://open.spotify.com/album/5kd8Som76ExUxZmySTAt5t',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+  {
+    id: 'just-wont-do',
+    title: 'Just Wont Do',
+    credits: 'Dead As Disko',
+    meta: 'G*High · Funky House · 2026',
+    artworkUrl: 'https://i.scdn.co/image/ab67616d0000b27325afbdfbc7dad6b96326fc6e',
+    previewUrl: 'https://p.scdn.co/mp3-preview/0839738435b8644c701c33d7980ac552babec854',
+    spotifyUrl: 'https://open.spotify.com/album/05uCbfNoInX0i8DlYQnObQ',
+    beatportUrl: DEAD_AS_DISKO_BEATPORT_URL,
+  },
+];
+
+export const HOMEPAGE_VIDEOS: VideoItem[] = [
+  {
+    id: 'regenerate',
+    youtubeId: 'j0vRtXr6WRg',
+    title: 'REGENERATE',
+    credits: 'Brendan Kinsella & Just Dennis',
+    genre: 'Melodic · House',
+    category: 'originals',
+  },
+  {
+    id: 'do-it-now',
+    youtubeId: 'XnbetWVeiQ0',
+    title: 'DO IT NOW',
+    credits: 'Just Dennis ft Martin Sheen',
+    genre: '10 Year Classic · From The Vault',
+    category: 'originals',
+  },
+  {
+    id: 'i-need-your-love',
+    youtubeId: 'RZbp5Yyok74',
+    title: 'I Need Your Love (Official Video)',
+    credits: 'Dennis & Brendan · Studio 25 Music',
+    genre: 'Funky House · Official Video',
+    category: 'originals',
+  },
+  {
+    id: 'waiting-for-you-official',
+    youtubeId: 'x1iq2---5zA',
+    title: 'Waiting For You (Official Video)',
+    credits: 'Just Dennis & Brendan Kinsella · Studio 25 Music',
+    genre: 'Melodic · Official Video',
+    category: 'originals',
+  },
+  {
+    id: 'oops-remix',
+    youtubeId: 'ygd9L0AjlYA',
+    title: 'BRITNEY SPEARS: OOPS!... I DID IT AGAIN (JUST DENNIS DEEP HOUSE REMIX)',
+    credits: 'Just Dennis Deep House Remix',
+    genre: 'Deep House Remix',
+    category: 'remixes',
+  },
+  {
+    id: 'africa-remix',
+    youtubeId: 'FCaoFcSF4OI',
+    title: 'Africa: Toto (JUST DENNIS Tropical House Remix)',
+    credits: 'Toto · Just Dennis Tropical House Remix',
+    genre: 'Tropical / Funky House',
+    category: 'remixes',
+  },
+];
+
+export const LIVE_SETS: LiveSetItem[] = [
+  {
     id: 'live-set-promo-mix',
-    title: 'JUST DENNIS — Promo Mix',
+    title: 'JUST DENNIS Promo Mix',
     subtitle: 'Official Promoter Showcase Mix',
     tag: 'Promo Mix',
     description:
-      'Official promo mix capturing the signature JUST DENNIS sound — built for clubs, sunset beach venues, and international festival stages.',
+      'Signature JUST DENNIS sound for sunset beach venues, clubs and festival stages.',
     soundcloudUrl: 'https://soundcloud.com/just-dennis/just-dennis-promo-mix',
     trackId: '2446857954',
     artworkUrl: 'https://i1.sndcdn.com/artworks-b0g5NXw7oikoFHs7-N5oDQg-t500x500.jpg',
+  },
+  {
+    id: 'live-set-we-love-80s-90s-vol-5',
+    title: "We Love 80's & 90's Volume 5",
+    subtitle: 'Live Set · Classics & Dancefloor Anthems',
+    tag: 'Live Set',
+    description:
+      "A live set full of the 80's and 90's classics you know, the ones you forgot you loved, and the ones that still fill the dancefloor every single time.",
+    soundcloudUrl: 'https://soundcloud.com/just-dennis/recording-2024-11-24-155344',
+    trackId: '2450513994',
+    artworkUrl: 'https://i1.sndcdn.com/artworks-o8v1mlGsRJn7WWWc-6v8rWA-t500x500.jpg',
   },
 ];

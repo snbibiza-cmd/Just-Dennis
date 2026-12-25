@@ -1,10 +1,11 @@
+import { Play } from 'lucide-react';
 import { ASSET_IMAGES } from '../data/artistData';
 import { ArtistLogo } from './ArtistLogo';
 
 const CREDIBILITY_STATS = [
   {
-    value: 'Years of Experience',
-    label: 'Club, Festival & Radio Career',
+    value: '12 Years',
+    label: 'Ibiza Club Culture',
     detail: 'Amsterdam · Ibiza · International Stages',
   },
   {
@@ -13,14 +14,14 @@ const CREDIBILITY_STATS = [
     detail: 'Solo Releases & Dead As Disko',
   },
   {
-    value: '#1 Chart Peak',
-    label: 'Supported By & Label Releases',
-    detail: 'Dead As Disko · Robin S · G*High · Studio 25',
+    value: 'Amnesia · Ushuaïa · Blue Marlin',
+    label: 'Selected Venues',
+    detail: 'Ibiza & International',
   },
   {
-    value: 'Amsterdam · Ibiza',
-    label: 'Based in Europe · Worldwide',
-    detail: 'Amnesia · Ushuaïa · Blue Marlin',
+    value: 'Based in Koh Samui',
+    label: 'Available Locally',
+    detail: 'Worldwide Bookings',
   },
 ];
 
@@ -58,16 +59,33 @@ export function Hero() {
               <ArtistLogo variant="light" className="w-full max-w-[460px]" />
             </h1>
 
-            <p className="font-[var(--font-display)] text-xl sm:text-2xl lg:text-[30px] font-bold tracking-tight text-white leading-[1.24] mb-4 max-w-2xl">
-              Bringing People Together Through Music, Creating Great Atmospheres and Unforgettable
-              Moments. <span className="text-[#D4AF37]">MUSIC IS LIFE...</span>
+            <p className="font-[var(--font-display)] text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-white leading-[1.28] mb-3 max-w-2xl">
+              Funky, melodic and tech house for beach clubs, clubs and festivals.
             </p>
 
-            <p className="text-sm sm:text-base text-[#D1DCE5] leading-relaxed max-w-2xl">
-              Spanning Tech House, Melodic House, Funky House, Dance-Pop, and bespoke remixes —
-              including <span className="text-white font-semibold">Dead As Disko</span>{' '}
-              (&ldquo;Show Me Love&rdquo; feat. Robin S) and 12 years of Ibiza club culture.
+            <p className="text-sm sm:text-base text-[#D1DCE5] leading-relaxed max-w-2xl mb-1.5">
+              12 years of Ibiza club culture. Co-creator of Dead As Disko, Show Me Love feat. Robin S.
             </p>
+
+            <p className="text-sm sm:text-base text-[#D1DCE5] leading-relaxed max-w-2xl mb-6">
+              Based in Koh Samui · Amsterdam and Ibiza roots · Worldwide bookings
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#live-sets"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#B89327] text-sm font-bold text-[#0F171F] transition-colors whitespace-nowrap"
+              >
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                <span>Play Promo Mix</span>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-lg border border-[#455A6E] bg-[#1C2834]/85 hover:border-[#D4AF37] text-sm font-semibold text-white transition-colors whitespace-nowrap"
+              >
+                Book JUST DENNIS
+              </a>
+            </div>
           </div>
         </div>
       </div>
