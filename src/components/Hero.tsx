@@ -19,9 +19,9 @@ const CREDIBILITY_STATS = [
     detail: 'Ibiza & International',
   },
   {
-    value: 'Based in Koh Samui',
-    label: 'Available Locally',
-    detail: 'Worldwide Bookings',
+    value: 'Amsterdam - Ibiza - Beyond',
+    label: 'Worldwide Bookings',
+    detail: 'Beach Clubs · Clubs · Festivals',
   },
 ];
 
@@ -68,7 +68,7 @@ export function Hero() {
             </p>
 
             <p className="text-sm sm:text-base text-[#D1DCE5] leading-relaxed max-w-2xl mb-6">
-              Based in Koh Samui · Amsterdam and Ibiza roots · Worldwide bookings
+              Amsterdam - Ibiza - Beyond
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
